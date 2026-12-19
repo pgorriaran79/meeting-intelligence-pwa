@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; media-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14243a">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" href="./icon.png"><link rel="stylesheet" href="./style.css">
+<title>Meeting Intelligence</title>
+</head>
+<body>
+<header><img src="icon.png" alt="" width="36" height="36">Meeting Intelligence <small>0.3.1</small></header>
+<main>
+<nav aria-label="Principal"><button id="newTab">Nueva reunión</button><button id="listTab">Guardadas</button><button id="settingsTab">Configuración</button></nav>
+<p id="status" role="status">Abriendo almacenamiento…</p>
+<section id="list" hidden><h1>Reuniones guardadas</h1><input type="search" id="query" aria-label="Buscar reuniones" placeholder="Empresa, fecha, persona o texto" autocomplete="off"><div id="rows"></div></section>
+<section id="settings" hidden><h1>Configuración</h1>
+<h2>Procesamiento local</h2><p>Español · Whisper Tiny q8. Revisá siempre el resultado. Para mayor fiabilidad, pegá el texto de Apple.</p>
+<p id="offline"></p><button id="audit">Comprobar caché</button>
+<h2>Privacidad</h2><p>Solo pruebas ficticias. Las sesiones se guardan en este dispositivo sin cifrado propio. Safari puede borrar el almacenamiento. Exportá a una carpeta local sin sincronización.</p>
+<label><input type="checkbox" id="consent"> Tengo permiso para grabar y procesar audio durante esta sesión.</label>
+</section>
+<div id="editor">
+<section>
+<h1>Notas de Voz</h1>
+<small>Copiá la transcripción en el iPhone o iPad. También podés elegir un TXT de Archivos.</small>
+<div class="line"><button id="paste" class="primary">Importar del portapapeles</button><label class="file">Importar TXT<input id="txt" type="file" accept=".txt,text/plain"></label></div>
+
+<textarea id="text" spellcheck="false" autocorrect="off" autocomplete="off" aria-label="Transcripción" placeholder="Pegá aquí el texto de Notas de Voz o Notas de Apple. También podés escribir directamente."></textarea>
+<details id="source" hidden><summary>Ver texto original</summary><pre id="original"></pre></details>
+<details id="fields"><summary>Empresa, participantes y fecha</summary>
+<label>Título<input id="name" maxlength="100" placeholder="Reunión" autocomplete="off"></label>
+<label>Empresa<input id="company" maxlength="160" autocomplete="off"></label>
+<label>Fecha<input type="date" id="date"></label><label>Hora local<input type="time" id="time"></label><small>Fecha y hora de importación. Ajustalas si la reunión fue antes.</small>
+<label>Participantes<input id="people" maxlength="1000" placeholder="Nombres separados por comas" autocomplete="off"></label>
+<label>Tipo de reunión<input id="kind" maxlength="100" placeholder="Seguimiento, planificación…" autocomplete="off"></label>
+</details>
+<button id="undo"  hidden>Descartar edición</button>
+<div class="line"><button class="primary" id="persist">Guardar</button><button id="save">Exportar TXT</button></div>
+</section>
+<section id="sound">
+<h2>Alternativa · audio y Whisper</h2>
+<div id="capture">
+<div class="line"><button id="start" class="rec">● Grabar</button><label class="file">Importar audio<input type="file" id="file" accept="audio/*,.m4a,.wav,.mp3,.mp4,.webm"></label></div>
+<div id="controls"><div id="clock">00:00:00</div><div class="line"><button id="pause">Pausar</button><button id="stop" class="rec">Detener</button></div></div>
+<small>Para reuniones largas usá Notas de Voz e importá el M4A. La grabación web puede tener cortes. Mantené la pantalla activa.</small>
+</div>
+<div id="resume" hidden><label class="file">Continuar con el archivo original<input id="retry" type="file" accept="audio/*,.m4a,.mp4,.wav,.mp3"></label></div>
+<div id="clips" hidden>
+<label for="part">Segmento</label><select id="part"></select>
+<audio id="player" controls hidden></audio>
+<div class="line"><button id="backup">Exportar parte</button><button id="transcribe" class="primary">Transcribir</button></div>
+<small>Whisper puede inventar palabras. Guardar texto manual sustituye el flujo automático de esta reunión.</small>
+</div>
+<progress id="progress" hidden></progress><button id="cancel" hidden>Interrumpir</button>
+</section>
+<section id="validation" hidden>
+<h2>Verificar exportación</h2>
+<p>Abrí el TXT exportado y seleccioná ese archivo para verificarlo.</p>
+<label class="file">Comprobar TXT<input id="check" type="file" accept=".txt,text/plain"></label>
+<label><input type="checkbox" id="verified"> Revisé la transcripción completa y confirmé que el TXT se abre.</label>
+<button id="remove" class="rec">Eliminar audio local</button>
+<small>Eliminá el original de Notas de Voz manualmente solo después de verificar la exportación. Esta aplicación nunca lo elimina.</small>
+</section>
+</div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
